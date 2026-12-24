@@ -69,7 +69,14 @@ docker run --rm -v "$PWD:/app" -w /app python:3.13-slim sh -c \
 
 This began as a group project for ALY 6040 Data Mining Applications at Northeastern University (June 2025) by Muskan Bhatt, Aliena Iqbal Hussain Abidi, Abhijit More, Parth Kothari and Shubh Dave.
 
-In December 2026 Abhijit More rebuilt the modeling pipeline. The original modeling notebook trained on 5,765 listings, because most rows in its input file were empty, and it selected features before splitting the data. The notebooks, report and `results/` folder are kept as the original coursework, and their figures should not be read as current results. The pipeline in `src/` is the current version.
+This started as a five-person group project for ALY 6040 Data Mining Applications at Northeastern University (June 2025), with Muskan Bhatt, Aliena Iqbal Hussain Abidi, Parth Kothari and Shubh Dave.
+
+In December 2026 I rebuilt the modeling pipeline after finding two problems in the original:
+
+- **Far less data than reported.** The input file had 304,798 rows, but only 6,019 contained data, so the models used 5,765 listings.
+- **Test data leaked into preparation.** Missing values were filled and features selected using all rows, before the train/test split.
+
+The current pipeline in `src/` starts from the raw Kaggle file and fixes both. The notebooks, report and `results/` folder are kept as the original coursework. Their figures, including the 74.2% accuracy, are superseded by the results above.
 
 ## License
 
