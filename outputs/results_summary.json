@@ -1,0 +1,205 @@
+{
+  "seed": 42,
+  "data_year": 2021,
+  "input_rows_read": 426880,
+  "cleaned_listings": 199454,
+  "unique_cars": 196089,
+  "split_listings": {
+    "train": 139593,
+    "validation": 19960,
+    "test": 39901
+  },
+  "tier_share_cleaned": {
+    "Mid-Range": 0.3785,
+    "Budget": 0.3671,
+    "Premium": 0.2045,
+    "Luxury": 0.05
+  },
+  "price_bins": {
+    "Budget": "up to $8,000",
+    "Mid-Range": "$8,000-$20,000",
+    "Premium": "$20,000-$40,000",
+    "Luxury": "above $40,000"
+  },
+  "xgboost_best_iteration": 500,
+  "results": [
+    {
+      "model": "Majority-class baseline",
+      "accuracy": 0.37718352923485626,
+      "accuracy_95ci_halfwidth": 0.0047557671839732986,
+      "macro_f1": 0.13694018307219158,
+      "weighted_f1": 0.20660632618094618,
+      "macro_auc": 0.5,
+      "per_class": {
+        "Budget": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14832
+        },
+        "Mid-Range": {
+          "precision": 0.37718352923485626,
+          "recall": 1.0,
+          "f1": 0.5477607322887663,
+          "support": 15050
+        },
+        "Premium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8041
+        },
+        "Luxury": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1978
+        }
+      }
+    },
+    {
+      "model": "Logistic regression",
+      "accuracy": 0.7811834289867422,
+      "accuracy_95ci_halfwidth": 0.004056773834459416,
+      "macro_f1": 0.7409813602477684,
+      "weighted_f1": 0.7802599673309762,
+      "macro_auc": 0.9371996949640914,
+      "per_class": {
+        "Budget": {
+          "precision": 0.8422470699178229,
+          "recall": 0.843042071197411,
+          "f1": 0.8426443830446796,
+          "support": 14832
+        },
+        "Mid-Range": {
+          "precision": 0.751424,
+          "recall": 0.7801328903654485,
+          "f1": 0.7655093724531378,
+          "support": 15050
+        },
+        "Premium": {
+          "precision": 0.7355236656596174,
+          "recall": 0.7266509140654147,
+          "f1": 0.7310603690960276,
+          "support": 8041
+        },
+        "Luxury": {
+          "precision": 0.7281292059219381,
+          "recall": 0.5470171890798786,
+          "f1": 0.6247113163972287,
+          "support": 1978
+        }
+      }
+    },
+    {
+      "model": "Random forest",
+      "accuracy": 0.7842159344377334,
+      "accuracy_95ci_halfwidth": 0.004036376771064037,
+      "macro_f1": 0.7464527977627413,
+      "weighted_f1": 0.7832557148564165,
+      "macro_auc": 0.940960061335465,
+      "per_class": {
+        "Budget": {
+          "precision": 0.8387357094821789,
+          "recall": 0.8408845738942826,
+          "f1": 0.8398087670863915,
+          "support": 14832
+        },
+        "Mid-Range": {
+          "precision": 0.7539692701664533,
+          "recall": 0.7825249169435216,
+          "f1": 0.7679817411150962,
+          "support": 15050
+        },
+        "Premium": {
+          "precision": 0.747584995609083,
+          "recall": 0.7410769804750653,
+          "f1": 0.7443167624281789,
+          "support": 8041
+        },
+        "Luxury": {
+          "precision": 0.7520833333333333,
+          "recall": 0.5475227502527806,
+          "f1": 0.633703920421299,
+          "support": 1978
+        }
+      }
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.8183002932257337,
+      "accuracy_95ci_halfwidth": 0.003783534060049432,
+      "macro_f1": 0.7881957262704531,
+      "weighted_f1": 0.8179081665307394,
+      "macro_auc": 0.9578222895180813,
+      "per_class": {
+        "Budget": {
+          "precision": 0.8679986454453098,
+          "recall": 0.8640776699029126,
+          "f1": 0.8660337196337466,
+          "support": 14832
+        },
+        "Mid-Range": {
+          "precision": 0.7906468812231001,
+          "recall": 0.8178073089700997,
+          "f1": 0.8039977790116601,
+          "support": 15050
+        },
+        "Premium": {
+          "precision": 0.7916455696202531,
+          "recall": 0.7777639597065041,
+          "f1": 0.7846433724358572,
+          "support": 8041
+        },
+        "Luxury": {
+          "precision": 0.762732174955063,
+          "recall": 0.6435793731041456,
+          "f1": 0.6981080340005484,
+          "support": 1978
+        }
+      }
+    },
+    {
+      "model": "XGBoost (balanced class weights)",
+      "accuracy": 0.8126863988371219,
+      "accuracy_95ci_halfwidth": 0.0038283385245020383,
+      "macro_f1": 0.7835997711182522,
+      "weighted_f1": 0.8131316876124355,
+      "macro_auc": 0.9561995237784935,
+      "per_class": {
+        "Budget": {
+          "precision": 0.8673682790258382,
+          "recall": 0.8668419633225458,
+          "f1": 0.8671050413083797,
+          "support": 14832
+        },
+        "Mid-Range": {
+          "precision": 0.8095434260212839,
+          "recall": 0.7834551495016612,
+          "f1": 0.796285666047611,
+          "support": 15050
+        },
+        "Premium": {
+          "precision": 0.7649562256809338,
+          "recall": 0.7823653774406168,
+          "f1": 0.7735628650476484,
+          "support": 8041
+        },
+        "Luxury": {
+          "precision": 0.6500655307994757,
+          "recall": 0.7522750252780587,
+          "f1": 0.6974455120693696,
+          "support": 1978
+        }
+      }
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.5.0"
+  },
+  "runtime_seconds": 45.7
+}
