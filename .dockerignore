@@ -1,0 +1,7 @@
+.git
+data/
+outputs/
+results/
+report/
+*.ipynb
+__pycache__/
